@@ -1,0 +1,13 @@
+{
+  "name": "yanz-official",
+  "version": "1.0.0",
+  "description": "Website top up game instan Yanz Official",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "npx serve public",
+    "build": "echo 'Build complete. Static files ready in public/'"
+  },
+  "keywords": ["topup", "game", "codashop", "yanz"],
+  "author": "Yanz Official",
+  "license": "MIT"
+}
