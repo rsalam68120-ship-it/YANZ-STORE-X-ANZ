@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yanz Official - Top Up Game Instan & Murah</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
+  :root {
+    --bg:#0f1420; --card:#1a2130; --card2:#232c3e;
+    --accent:#ffb400; --accent2:#ff8a00; --text:#ffffff;
+    --muted:#8b95a7; --border:#2b3448;
+  }
+  body { background:var(--bg); color:var(--text); min-height:100vh; }
+
+  /* NAVBAR */
+  nav { background:#0b0f19; padding:14px 5%; display:flex; justify-content:space-between;
+        align-items:center; position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border); }
+  .logo { font-size:22px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:8px; }
+  .logo .yanz-badge {
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#000; width:36px; height:36px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900;
+  }
+  .logo span { color:var(--accent); }
+  .nav-right { display:flex; gap:15px; align-items:center; }
+  .nav-right a { color:var(--muted); text-decoration:none; font-size:14px; }
+  .nav-right .btn-login { background:linear-gradient(90deg,var(--accent),var(--accent2));
+        color:#000; padding:8px 18px; border-radius:8px; font-weight:700; font-size:14px; }
+
+  /* BANNER HERO */
+  .banner {
+    background:linear-gradient(135deg,#1a2130 0%,#0b0f19 100%);
+    position:relative; overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+  .banner::before {
+    content:""; position:absolute; top:-100px; right:-100px; width:400px; height:400px;
+    background:radial-gradient(circle,rgba(255,180,0,.15),transparent 70%);
+    border-radius:50%;
+  }
+  .banner::after {
+    content:""; position:absolute; bottom:-100px; left:-100px; width:300px; height:300px;
+    background:radial-gradient(circle,rgba(255,138,0,.1),transparent 70%);
+    border-radius:50%;
+  }
+  .banner-inner { padding:50px 5% 40px; text-align:center; position:relative; z-index:2; }
+  .banner-badge {
+    display:inline-flex; align-items:center; gap:8px; padding:8px 18px;
+    background:rgba(255,180,0,.1); border:1px solid rgba(255,180,0,.3);
+    border-radius:50px; font-size:13px; font-weight:700; color:var(--accent); margin-bottom:20px;
+  }
+  .banner h1 { font-size:38px; margin-bottom:12px; line-height:1.2; }
+  .banner h1 .yanz-text {
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    font-weight:900;
+  }
+  .banner p { color:var(--muted); font-size:15px; max-width:500px; margin:0 auto; }
+
+  /* SEARCH */
+  .search-wrap { max-width:500px; margin:25px auto 0; position:relative; z-index:2; }
+  .search-wrap input { width:100%; padding:14px 20px; border-radius:12px;
+        border:1px solid var(--border); background:var(--card); color:#fff; font-size:15px; outline:none; }
+  .search-wrap input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(255,180,0,.1); }
+
+  /* SECTION */
+  .section { padding:30px 5%; max-width:1200px; margin:0 auto; }
+  .section-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px; }
+  .section h2 { font-size:20px; }
+  .section h2::before { content:"🎮 "; }
+  .section .count { font-size:13px; color:var(--muted); }
+
+  /* FILTER TABS */
+  .tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:10px; margin-bottom:20px; }
+  .tab { padding:8px 16px; background:var(--card); border:1px solid var(--border);
+        color:var(--muted); border-radius:50px; font-size:13px; cursor:pointer;
+        white-space:nowrap; transition:.2s; }
+  .tab.active { background:linear-gradient(90deg,var(--accent),var(--accent2));
+        color:#000; border-color:transparent; font-weight:700; }
+
+  /* GAME GRID */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:16px; }
+  .game-card { background:var(--card); border-radius:16px; overflow:hidden; cursor:pointer;
+        transition:.25s; border:1px solid var(--border); position:relative; }
+  .game-card:hover { transform:translateY(-6px); border-color:var(--accent); box-shadow:0 10px 30px rgba(255,180,0,.15); }
+  .game-logo { height:130px; display:flex; align-items:center; justify-content:center;
+        color:#fff; text-align:center; padding:10px; position:relative; overflow:hidden; }
+  .game-logo .icon { font-size:38px; display:block; margin-bottom:6px; }
+  .game-logo .name-txt { font-size:12px; font-weight:800; white-space:pre-line; line-height:1.2;
+        text-shadow:0 2px 4px rgba(0,0,0,.5); }
+  .game-info { padding:12px; }
+  .game-info h3 { font-size:13px; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .game-info p { font-size:11px; color:var(--muted); }
+  .game-badge { position:absolute; top:8px; right:8px; background:var(--accent); color:#000;
+        font-size:9px; padding:3px 7px; border-radius:20px; font-weight:800; z-index:3; }
+
+  /* DETAIL VIEW */
+  .detail { display:none; padding:30px 5%; max-width:1000px; margin:0 auto; }
+  .detail.active { display:block; animation:fadeIn .3s; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+  .back-btn { background:var(--card); border:1px solid var(--border); color:#fff; padding:10px 16px;
+        border-radius:10px; cursor:pointer; margin-bottom:20px; font-size:14px; }
+  .back-btn:hover { border-color:var(--accent); }
+
+  .game-header { display:flex; gap:20px; align-items:center; padding:20px; background:var(--card);
+        border-radius:16px; margin-bottom:20px; border:1px solid var(--border); }
+  .game-header .logo-box { width:90px; height:90px; border-radius:14px; display:flex;
+        align-items:center; justify-content:center; font-size:36px; flex-shrink:0; }
+  .game-header h2 { font-size:22px; margin-bottom:5px; }
+  .game-header p { color:var(--muted); font-size:13px; }
+
+  .step { background:var(--card); border-radius:16px; padding:22px; margin-bottom:18px;
+        border:1px solid var(--border); }
+  .step h3 { font-size:16px; margin-bottom:15px; display:flex; align-items:center; gap:8px; }
+  .step h3 .num { background:var(--accent); color:#000; width:24px; height:24px; border-radius:50%;
+        display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; }
+
+  .input-group { margin-bottom:12px; }
+  .input-group label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+  .input-group input { width:100%; padding:13px 16px; border-radius:10px; border:1px solid var(--border);
+        background:var(--card2); color:#fff; font-size:15px; outline:none; }
+  .input-group input:focus { border-color:var(--accent); }
+
+  .packages { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
+  .pkg { background:var(--card2); border:2px solid var(--border); border-radius:12px; padding:16px 10px;
+        text-align:center; cursor:pointer; transition:.2s; position:relative; }
+  .pkg:hover { border-color:var(--accent); }
+  .pkg.selected { border-color:var(--accent); background:rgba(255,180,0,.1); }
+  .pkg .amount { font-size:18px; font-weight:800; margin-bottom:4px; }
+  .pkg .name { font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .pkg .price { font-size:14px; font-weight:700; color:var(--accent); }
+  .pkg .hot { position:absolute; top:-8px; right:-8px; background:#ff4757; color:#fff;
+        font-size:9px; padding:3px 7px; border-radius:20px; font-weight:800; }
+
+  .payments { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .pay { background:var(--card2); border:2px solid var(--border); border-radius:10px; padding:12px;
+        display:flex; align-items:center; gap:10px; cursor:pointer; font-size:13px; }
+  .pay:hover { border-color:var(--accent); }
+  .pay.selected { border-color:var(--accent); background:rgba(255,180,0,.1); }
+  .pay .pay-icon { font-size:20px; }
+
+  .summary { background:var(--card2); border-radius:12px; padding:16px; margin-top:18px; }
+  .summary-row { display:flex; justify-content:space-between; padding:6px 0; font-size:14px; color:var(--muted); }
+  .summary-row.total { border-top:1px solid var(--border); margin-top:8px; padding-top:12px;
+        font-size:18px; color:#fff; font-weight:800; }
+  .summary-row.total span:last-child { color:var(--accent); }
+
+  .buy-btn { width:100%; padding:16px; border:none; border-radius:12px; margin-top:18px;
+        background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#000;
+        font-size:16px; font-weight:800; cursor:pointer; transition:.2s; }
+  .buy-btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(255,180,0,.35); }
+
+  /* MODAL */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.8);
+        z-index:999; align-items:center; justify-content:center; padding:20px; }
+  .modal-overlay.active { display:flex; }
+  .modal { background:var(--card); border-radius:20px; padding:30px; max-width:420px; width:100%;
+        text-align:center; border:1px solid var(--border); }
+  .modal .icon { font-size:60px; margin-bottom:15px; }
+  .modal h2 { font-size:22px; margin-bottom:10px; }
+  .modal p { color:var(--muted); font-size:14px; margin-bottom:20px; line-height:1.6; }
+  .modal .order-id { background:var(--card2); padding:12px; border-radius:10px; margin-bottom:20px;
+        font-family:monospace; font-size:14px; color:var(--accent); }
+  .modal button { width:100%; padding:14px; border:none; border-radius:10px;
+        background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#000; font-weight:800;
+        font-size:15px; cursor:pointer; }
+
+  footer { text-align:center; padding:40px 5%; color:var(--muted); font-size:13px; border-top:1px solid var(--border); margin-top:40px; }
+  footer .foot-brand { color:var(--accent); font-weight:800; }
+
+  @media(max-width:600px){
+    .banner h1{font-size:26px} .nav-right a{display:none}
+    .game-header{flex-direction:column; text-align:center}
+    .banner-inner{padding:35px 5% 25px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR dengan branding Yanz Official -->
+<nav>
+  <div class="logo" onclick="showHome()">
+    <div class="yanz-badge">Y</div>
+    <div>Yanz<span> Official</span></div>
+  </div>
+  <div class="nav-right">
+    <a href="#">Cek Pesanan</a>
+    <a href="#">Bantuan</a>
+    <div class="btn-login">Masuk</div>
+  </div>
+</nav>
+
+<!-- HOME VIEW -->
+<div id="homeView">
+
+  <!-- BANNER YANZ OFFICIAL -->
+  <div class="banner">
+    <div class="banner-inner">
+      <div class="banner-badge">⚡ INSTAN • AMAN • TERPERCAYA</div>
+      <h1>Selamat Datang di <span class="yanz-text">Yanz Official</span></h1>
+      <p>Top up game favoritmu lebih cepat, murah, dan otomatis 24 jam. Proses hanya dalam hitungan detik!</p>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="🔍 Cari game favoritmu..." oninput="filterGames()">
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Pilih Game</h2>
+      <div class="count" id="gameCount"></div>
+    </div>
+    <div class="tabs" id="tabs">
+      <div class="tab active" onclick="setFilter('all',this)">Semua</div>
+      <div class="tab" onclick="setFilter('populer',this)">🔥 Populer</div>
+      <div class="tab" onclick="setFilter('MOBA',this)">MOBA</div>
+      <div class="tab" onclick="setFilter('Battle Royale',this)">Battle Royale</div>
+      <div class="tab" onclick="setFilter('RPG',this)">RPG</div>
+      <div class="tab" onclick="setFilter('FPS',this)">FPS</div>
+      <div class="tab" onclick="setFilter('Sandbox',this)">Sandbox</div>
+      <div class="tab" onclick="setFilter('Casual',this)">Casual</div>
+    </div>
+    <div class="grid" id="gameGrid"></div>
+  </div>
+</div>
+
+<!-- DETAIL VIEW -->
+<div class="detail" id="detailView">
+  <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <div class="game-header" id="gameHeader"></div>
+
+  <div class="step">
+    <h3><span class="num">1</span> Masukkan Data Akun</h3>
+    <div id="accountInputs"></div>
+  </div>
+
+  <div class="step">
+    <h3><span class="num">2</span> Pilih Nominal</h3>
+    <div class="packages" id="packageList"></div>
+  </div>
+
+  <div class="step">
+    <h3><span class="num">3</span> Metode Pembayaran</h3>
+    <div class="payments" id="paymentList"></div>
+    <div class="summary" id="summary">
+      <div class="summary-row"><span>Paket</span><span id="sumPackage">-</span></div>
+      <div class="summary-row"><span>Biaya admin</span><span>Rp 0</span></div>
+      <div class="summary-row total"><span>Total</span><span id="sumTotal">Rp 0</span></div>
+    </div>
+    <button class="buy-btn" onclick="checkout()">Beli Sekarang 🚀</button>
+  </div>
+</div>
+
+<!-- MODAL SUKSES -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="icon">✅</div>
+    <h2>Pesanan Berhasil!</h2>
+    <p id="modalDetail">Pesanan kamu sedang diproses.</p>
+    <div class="order-id" id="orderId">INV-000000</div>
+    <button onclick="closeModal()">Selesai</button>
+  </div>
+</div>
+
+<footer>
+  © 2025 <span class="foot-brand">Yanz Official</span> — Top Up Game Terpercaya<br>
+  <small>Demo website. Tidak ada transaksi nyata.</small>
+</footer>
+
+<script>
+// ============ DATA 25 GAMES ============
+const games = [
+  // === MOBA ===
+  {
+    id:"ml", name:"Mobile Legends", publisher:"Moonton", category:"MOBA", popular:true,
+    color:"#0a3d91", color2:"#1e6fd6", icon:"⚔️", logoText:"MOBILE\nLEGENDS",
+    currency:"Diamond",
+    fields:[
+      {key:"userId", label:"User ID", placeholder:"Contoh: 12345678"},
+      {key:"zoneId", label:"Zone ID", placeholder:"Contoh: 1234"}
+    ],
+    packages:[
+      {amount:"5", name:"Diamond", price:1500},{amount:"12", name:"Diamond", price:3500},
+      {amount:"19", name:"Diamond", price:5500},{amount:"36", name:"Diamond", price:10000},
+      {amount:"74", name:"Diamond", price:20000, hot:true},{amount:"172", name:"Diamond", price:45000},
+      {amount:"257", name:"Diamond", price:65000},{amount:"355", name:"Diamond", price:90000},
+      {amount:"706", name:"Diamond", price:175000},{amount:"2195", name:"Diamond", price:530000}
+    ]
+  },
+  {
+    id:"hok", name:"Honor of Kings", publisher:"Level Infinite", category:"MOBA", popular:false,
+    color:"#c0392b", color2:"#e74c3c", icon:"👑", logoText:"HONOR\nOF KINGS",
+    currency:"Tokens",
+    fields:[{key:"playerId", label:"Player ID", placeholder:"Contoh: 123456789"}],
+    packages:[
+      {amount:"16", name:"Tokens", price:5000},{amount:"80", name:"Tokens", price:25000},
+      {amount:"240", name:"Tokens", price:70000, hot:true},{amount:"400", name:"Tokens", price:115000},
+      {amount:"800", name:"Tokens", price:225000}
+    ]
+  },
+  {
+    id:"aov", name:"Arena of Valor", publisher:"Garena", category:"MOBA", popular:false,
+    color:"#6c3483", color2:"#9b59b6", icon:"🛡️", logoText:"ARENA\nOF VALOR",
+    currency:"Vouchers",
+    fields:[{key:"playerId", label:"Player ID", placeholder:"Contoh: 123456789"}],
+    packages:[
+      {amount:"40", name:"Vouchers", price:10000},{amount:"200", name:"Vouchers", price:48000},
+      {amount:"500", name:"Vouchers", price:120000, hot:true},{amount:"1000", name:"Vouchers", price:235000}
+    ]
+  },
+  {
+    id:"wildrift", name:"League of Legends: Wild Rift", publisher:"Riot Games", category:"MOBA", popular:false,
+    color:"#0a1e3f", color2:"#0bc6e3", icon:"🌊", logoText:"WILD\nRIFT",
+    currency:"Wild Cores",
+    fields:[{key:"riotId", label:"Riot ID", placeholder:"Contoh: NamaKeren#1234"}],
+    packages:[
+      {amount:"325", name:"Wild Cores", price:35000},{amount:"650", name:"Wild Cores", price:70000},
+      {amount:"1300", name:"Wild Cores", price:140000, hot:true},{amount:"2650", name:"Wild Cores", price:280000},
+      {amount:"5300", name:"Wild Cores", price:560000}
+    ]
+  },
+  // === BATTLE ROYALE ===
+  {
+    id:"ff", name:"Free Fire", publisher:"Garena", category:"Battle Royale", popular:true,
+    color:"#d92626", color2:"#ff5e3a", icon:"🔥", logoText:"FREE\nFIRE",
+    currency:"Diamond",
+    fields:[{key:"playerId", label:"Player ID", placeholder:"Contoh: 123456789"}],
+    packages:[
+      {amount:"5", name:"Diamond", price:1000},{amount:"50", name:"Diamond", price:7000},
+      {amount:"70", name:"Diamond", price:10000},{amount:"140", name:"Diamond", price:19000, hot:true},
+      {amount:"355", name:"Diamond", price:47000},{amount:"720", name:"Diamond", price:93000},
+      {amount:"1450", name:"Diamond", price:185000},{amount:"2180", name:"Diamond", price:275000}
+    ]
+  },
+  {
+    id:"pubg", name:"PUBG Mobile", publisher:"Tencent", category:"Battle Royale", popular:true,
+    color:"#f7a800", color2:"#ff6b00", icon:"🎯", logoText:"PUBG\nMOBILE",
+    currency:"UC",
+    fields:[{key:"playerId", label:"Player ID", placeholder:"Contoh: 5123456789"}],
+    packages:[
+      {amount:"60", name:"UC", price:15000},{amount:"325", name:"UC", price:75000},
+      {amount:"660", name:"UC", price:150000, hot:true},{amount:"1800", name:"UC", price:375000},
+      {amount:"3850", name:"UC", price:750000},{amount:"8100", name:"UC", price:1500000}
+    ]
+  },
+  {
+    id:"apex", name:"Apex Legends Mobile", publisher:"EA", category:"Battle Royale", popular:false,
+    color:"#a71930", color2:"#da292a", icon:"🎮", logoText:"APEX\nLEGENDS",
+    currency:"Syndicate Gold",
+    fields:[{key:"playerId", label:"Player ID", placeholder:"Contoh: 1234567890"}],
+    packages:[
+      {amount:"100", name:"Syndicate Gold", price:15000},{amount:"500", name:"Syndicate Gold", price:70000},
+      {amount:"1000", name:"Syndicate Gold", price:135000, hot:true},{amount:"2000", name:"Syndicate Gold", price:265000}
+    ]
+  },
+  {
+    id:"pubgns", name:"PUBG: New State", publisher:"Krafton", category:"Battle Royale", popular:false,
+    color:"#2d3436", color2:"#636e72", icon:"🎖️", logoText:"PUBG\nNEW STATE",
+    currency:"NC",
+    fields:[{key:"playerId", label:"Player ID", placeholder:"Contoh: 123456789"}],
+    packages:[
+      {amount:"100", name:"NC", price:15000},{amount:"500", name:"NC", price:70000},
+      {amount:"1000", name:"NC", price:135000, hot:true},{amount:"2000", name:"NC", price:265000}
+    ]
+  },
+  // === RPG ===
+  {
+    id:"gi", name:"Genshin Impact", publisher:"HoYoverse", category:"RPG", popular:true,
+    color:"#3b5bdb", color2:"#7c3aed", icon:"🌟", logoText:"GENSHIN\nIMPACT",
+    currency:"Genesis Crystal",
+    fields:[
+      {key:"uid", label:"UID", placeholder:"Contoh: 812345678"},
+      {key:"server", label:"Server", placeholder:"Asia / America / Europe / TW-HK-MO"}
+    ],
+    packages:[
+      {amount:"60", name:"Genesis Crystal", price:16000},{amount:"300", name:"Genesis Crystal", price:79000},
+      {amount:"980", name:"Genesis Crystal", price:249000, hot:true},{amount:"1980", name:"Genesis Crystal", price:479000},
+      {amount:"3280", name:"Genesis Crystal", price:799000},{amount:"6480", name:"Genesis Crystal", price:1599000}
+    ]
+  },
+  {
+    id:"hsr", name:"Honkai Star Rail", publisher:"HoYoverse", category:"RPG", popular:true,
+    color:"#1e3a8a", color2:"#3b82f6", icon:"🚂", logoText:"HONKAI\nSTAR RAIL",
+    currency:"Oneiric Shard",
+    fields:[
+      {key:"uid", label:"UID", placeholder:"Contoh: 812345678"},
+      {key:"server", label:"Server", placeholder:"Asia / America / Europe / TW-HK-MO"}
+    ],
+    packages:[
+      {amount:"60", name:"Oneiric Shard", price:16000},{amount:"300", name:"Oneiric Shard", price:79000},
+      {amount:"980", name:"Oneiric Shard", price:249000, hot:true},{amount:"1980", name:"Oneiric Shard", price:479000},
+      {amount:"6480", name:"Oneiric Shard", price:1599000}
+    ]
+  },
+  {
+    id:"zzz", name:"Zenless Zone Zero", publisher:"HoYoverse", category:"RPG", popular:false,
+    color:"#1a1a2e", color2:"#ff006e", icon:"⚡", logoq
